@@ -1,0 +1,25 @@
+schema_version = 1
+id = "lfg"
+display_name = "lfg"
+target_runtime = "Grok"
+detect_binaries = ["grok"]
+launch_binary = "grok"
+
+[package]
+kind = "npx-installer"
+package = "@islee23520/lfg"
+args = ["setup", "--run"]
+self_update = "managed-by-hm"
+
+[isolation]
+subdir = "lfg"
+spoof_home = true
+home_subdirs = [".grok"]
+caveat = "lfg harness: Grok Build with the lfg-owned plugin payload installed under the harness-local GROK_HOME."
+
+[isolation.static_envs]
+GROK_HOME = "{home}/.grok"
+XDG_CONFIG_HOME = "{home}/.config"
+XDG_DATA_HOME = "{home}/.local/share"
+XDG_CACHE_HOME = "{home}/.cache"
+XDG_STATE_HOME = "{home}/.local/state"
